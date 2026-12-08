@@ -1,0 +1,26 @@
+const mongoose = require('mongoose');
+
+let skinTypeSchema = mongoose.Schema({
+
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "users",
+        required: [true, "User ID is Required"]
+    },
+
+    skinType: {
+        type: String,
+        required: [true, "Skin Type is Required"],
+        enum: ["Oily", "Dry", "Normal", "Combination", "Sensitive"]
+    },
+
+    skinConcerns: {
+        type: [String],
+        enum: ["Acne", "Dark Spots", "Pigmentation", "Dryness", "Wrinkles", "Blackheads", "Dullness"]
+    }
+
+}, { timestamps: true });
+
+let skinTypeModel = mongoose.model("skinTypes", skinTypeSchema);
+
+module.exports = skinTypeModel;

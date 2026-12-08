@@ -1,0 +1,60 @@
+const mongoose = require('mongoose');
+let productSchema = mongoose.Schema({
+
+    name: {
+        type: String,
+        required: [true, "Product Name is Required"],
+        minlength: [3, "Atleast 3 characters needed"]
+    },
+
+    brand: {
+        type: String,
+        required: [true, "Brand is Required"],
+        enum: [
+            "Cetaphil", "Minimalist", "Simple", "Neutrogena",
+            "Plum", "CeraVe", "The Face Shop", "Foxtale",
+            "Bioderma", "Ponds", "Dot & Key", "The Ordinary",
+            "Lakme", "Re'equil", "Beauty of Joseon",
+            "La Roche-Posay", "Dr. Sheth's", "The Derma Co",
+            "COSRX", "SKIN1004", "Clinique", "Laneige"
+        ]
+    },
+
+    category: {
+        type: String,
+        required: [true, "Category is Required"],
+        enum: ["Face Wash", "Moisturizer", "Sunscreen", "Serum", "Toner", "Treatment"]
+    },
+
+    skinType: {
+        type: [String],
+        required: [true, "Skin Type is Required"],
+        enum: ["Oily", "Dry", "Normal", "Combination", "Sensitive"]
+    },
+
+    price: {
+        type: Number,
+        required: [true, "Price is Required"],
+        min: [1, "Price must be greater than 0"]
+    },
+
+    description: {
+        type: String,
+        required: [true, "Description is Required"]
+    },
+
+    ingredients: {
+        type: [String],
+        required: [true, "Ingredients are Required"]
+    },
+
+    image: {
+        type: String,
+        required: [true, "Image is Required"]
+    }
+
+}, { timestamps: true });
+
+let productModel = mongoose.model("products", productSchema);
+
+module.exports = productModel;

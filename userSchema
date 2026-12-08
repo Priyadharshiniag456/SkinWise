@@ -1,0 +1,37 @@
+const mongoose = require('mongoose');
+let userSchema = mongoose.Schema({
+    name:{
+        type:String,
+        required:[true,"Name Is Required"],
+        minlength:[3,"Give a Valid Name"]
+    },
+    email:{
+        type:String,
+        required:[true,"Email is Mandatory"],
+        unique:[true, "Email is Already Registered"]
+    },
+    password:{
+        type:String,
+        required:[true,"Password is Mandatory"],
+        min:[8,"Password Must Contain Atleast 8 Characters"]
+    },
+    phoneno:{
+        type:Number,
+        required:[true,"Phone Number is Mandatory"],
+ min:[10,"Phone Number should exceed 10 "],
+ 
+        unique:[true,"Phobe Number is already Registered"]
+
+    },
+    //This project have 2 Roles user and admin
+    role:{    
+        type:String,
+        required:[true,"Role Field is mandatory"],
+        enum:["user","admin"]
+
+    }
+
+},{timestamps:true})
+
+let userModel = mongoose.model("User",userSchema);
+module.exports = userModel;
